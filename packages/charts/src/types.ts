@@ -55,6 +55,12 @@ export interface ChartOptions {
   legend?: ChartLegendOptions;
   /** Show a compact FILTRIX.NET link. Defaults to true. */
   attribution?: boolean;
+  /**
+   * Empty bar slots kept between the latest bar and the price scale: fitContent, scrollToLatest
+   * and a followed live view end that many slots after the last bar, and scrolling stops there.
+   * A whole number from 0 to 500. Defaults to 0.
+   */
+  rightOffset?: number;
 }
 export interface ChartExportOptions {
   /** Include FILTRIX.NET branding. Defaults to the chart's attribution setting. */

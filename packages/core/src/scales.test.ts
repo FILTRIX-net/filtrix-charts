@@ -66,4 +66,18 @@ describe('clampRange', () => {
     expect(clampRange({ from: -1.1e308, to: -1e308 }, 10)).toEqual({ from: 0, to: 9 });
     expect(clampRange({ from: -1e308, to: 0.5 }, 10)).toEqual({ from: 0, to: 9 });
   });
+
+  it('lets the range run rightOffset empty slots past the last bar', () => {
+    expect(clampRange({ from: 8, to: 12 }, 10, 3)).toEqual({ from: 8, to: 12 });
+    expect(clampRange({ from: 10, to: 20 }, 10, 3)).toEqual({ from: 2, to: 12 });
+    expect(clampRange({ from: -100, to: 100 }, 10, 3)).toEqual({ from: 0, to: 12 });
+    expect(clampRange({ from: -3, to: 3 }, 10, 3)).toEqual({ from: 0, to: 6 });
+  });
+
+  it('treats a missing, zero or invalid offset as none', () => {
+    expect(clampRange({ from: 8, to: 12 }, 10, 0)).toEqual({ from: 5, to: 9 });
+    expect(clampRange({ from: 8, to: 12 }, 10, -2)).toEqual({ from: 5, to: 9 });
+    expect(clampRange({ from: 8, to: 12 }, 10, Number.NaN)).toEqual({ from: 5, to: 9 });
+    expect(clampRange({ from: 8, to: 9 }, 1, 3)).toEqual({ from: 0, to: 1 });
+  });
 });

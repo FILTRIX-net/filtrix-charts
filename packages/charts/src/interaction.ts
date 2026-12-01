@@ -79,7 +79,10 @@ export function attachInteraction(
     actions.layout();
     const span = Math.max(
       1,
-      Math.min(Math.max(1, scene.timeline.length - 1), (scene.range.to - scene.range.from) * factor),
+      Math.min(
+        Math.max(1, scene.timeline.length - 1 + (scene.options.rightOffset ?? 0)),
+        (scene.range.to - scene.range.from) * factor,
+      ),
     );
     const ratio = Math.max(0, Math.min(1, (x - 8) / Math.max(1, scene.plotWidth - 16)));
     const anchor = scene.range.from + ratio * (scene.range.to - scene.range.from);
