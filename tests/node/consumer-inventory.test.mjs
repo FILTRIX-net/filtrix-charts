@@ -109,11 +109,27 @@ test('beta stage keeps the nine-package cohort and adds two legal members per ar
 });
 
 test('unlisted prereleases and mismatched beta stages cannot resolve to an older cohort', () => {
-  assert.throws(() => releaseStage('0.12.0-beta.3'), /Unsupported|Invalid/);
+  assert.throws(() => releaseStage('0.12.0-beta.4'), /Unsupported|Invalid/);
   assert.throws(() => releaseStage('0.12.0'), /Unsupported/);
   assert.throws(() => resolveConsumerCohort('v0.12-beta.1', '0.11.0'), /agree/);
   assert.throws(() => resolveConsumerCohort('v0.11', '0.12.0-beta.1'), /agree/);
-  assert.throws(() => expectedPackageNames('v0.12-beta.3'), /Unsupported/);
+  assert.throws(() => expectedPackageNames('v0.12-beta.4'), /Unsupported/);
+});
+
+test('beta.3 has the beta.2 archive shape with its own version', () => {
+  assert.equal(releaseStage('0.12.0-beta.3'), 'v0.12-beta.3');
+  assert.equal(resolveConsumerCohort('v0.12-beta.3', '0.12.0-beta.3'), '0.12.0-beta.3');
+  assert.throws(() => resolveConsumerCohort('v0.12-beta.3', '0.12.0-beta.2'), /agree/);
+  assert.deepEqual(expectedPackageNames('v0.12-beta.3'), expectedPackageNames('v0.12-beta.2'));
+  for (const name of expectedPackageNames('v0.12-beta.3'))
+    assert.deepEqual(
+      expectedPackageMembers('v0.12-beta.3', '@filtrix.net/' + name),
+      expectedPackageMembers('v0.12-beta.2', '@filtrix.net/' + name),
+    );
+  assert.equal(
+    identity.packageArchivePath('v0.12-beta.3', 'charts'),
+    'dist/packages/filtrix.net-charts-0.12.0-beta.3.tgz',
+  );
 });
 
 test('beta.2 has the exact beta.1 archive shape with its own version and scope', () => {

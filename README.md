@@ -10,6 +10,8 @@ Four persistent terminal slots support 1/2/4 visible charts and optional synchro
 
 Charts include an optional `FILTRIX.NET` link and PNG watermark. See [attribution and image export](docs/API.md#attribution-and-png-export) for defaults and opt-out controls.
 
+This checkout prepares `0.12.0-beta.3`, adding `ChartOptions.rightOffset` (empty bar slots between the latest bar and the price scale). The npm version above remains the published beta until the next release is verified. See [chart options](docs/API.md) for details.
+
 ![FILTRIX Charts by FILTRIX.NET — studio](docs/assets/filtrix-charts-studio.png)
 
 ## Install
