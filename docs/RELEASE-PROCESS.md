@@ -78,6 +78,10 @@ The registry also lists `0.0.0-stage` for alerts and terminal, with the staging-
 
 All nine packages at `0.12.0-beta.2` were published from qualified public commit [1886a05](https://github.com/FILTRIX-net/filtrix-charts/commit/1886a0590307d71d77eb019bc6755f1be8892a05) after [source CI](https://github.com/FILTRIX-net/filtrix-charts/actions/runs/36852195789) passed. Registry metadata and downloaded archive hashes matched the qualified candidate for every package. A fresh consumer with an empty package cache installed all nine exact versions, passed the public TypeScript declaration fixture, imported all package ESM entries and rendered the React adapter with SSR. Its runtime dependency audit reported zero findings. The `beta` tags point to beta.2; the existing `latest` tags remain on beta.1. Published beta.1 archives and the historical release tag remain unchanged.
 
+## Published beta.3: 2026-12-02
+
+All nine packages at `0.12.0-beta.3` were published from qualified public commit [46af630](https://github.com/FILTRIX-net/filtrix-charts/commit/46af630831d6043307466751a6e3f9a9c960c9a7) after [source CI](https://github.com/FILTRIX-net/filtrix-charts/actions/runs/46669893395) passed. Registry integrity and shasum values matched the qualified candidate record for every package. A fresh consumer with an empty package cache installed all nine exact versions, imported all package ESM entries and rendered the React adapter with SSR. Its runtime dependency audit reported zero findings. The `beta` tags point to beta.3; the existing `latest` tags remain on beta.1. Published beta.1 and beta.2 archives remain unchanged.
+
 ## Demo and announcement
 
 Deploy only the intended public demo output to the selected hosting destination; development test and benchmark pages are not a required public site. Verify all demo routes, mobile layout, asset paths, source labels, external links and provider behavior at the actual deployed base path.
