@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.0-beta.3 — 2026-12-01
+
+- Add `ChartOptions.rightOffset`: empty bar slots kept between the latest bar and the price scale. `fitContent`, `scrollToLatest`, the first data set and a followed live view end that many slots after the last bar, and scrolling stops there. `clampRange` takes the same optional offset. Defaults to 0, so existing charts are unchanged.
+
 ## 0.12.0-beta.2 — 2026-10-01
 
 - Add optional `FILTRIX.NET` chart attribution, enabled by default and controlled by `ChartOptions.attribution`, with theme-aware placement and keyboard access.

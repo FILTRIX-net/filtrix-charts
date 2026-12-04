@@ -46,6 +46,7 @@ export function chartOptions(old: ChartOptions, patch: ChartOptions): ChartOptio
     'maxPixelRatio',
     'legend',
     'attribution',
+    'rightOffset',
   ]);
   const next = { attribution: true, ...old, ...patch };
   if (patch.legend !== undefined) {
@@ -70,6 +71,11 @@ export function chartOptions(old: ChartOptions, patch: ChartOptions): ChartOptio
     fail('Invalid time domain');
   for (const key of ['width', 'height'] as const) if (next[key] !== undefined) positive(next[key], key, true);
   if (next.maxPixelRatio !== undefined) positive(next.maxPixelRatio, 'maxPixelRatio');
+  if (
+    next.rightOffset !== undefined &&
+    (!Number.isInteger(next.rightOffset) || next.rightOffset < 0 || next.rightOffset > 500)
+  )
+    fail('rightOffset must be a whole number from 0 to 500');
   for (const key of ['autoSize', 'crosshair', 'followLatest', 'diagnostics', 'attribution'] as const)
     if (next[key] !== undefined && typeof next[key] !== 'boolean') fail(`${key} must be boolean`);
   for (const key of ['locale', 'timeZone', 'ariaLabel'] as const)

@@ -146,7 +146,12 @@ export function createPriceScale(
   return new NumericPriceScale(effectiveMin, effectiveMax, top, height, mode);
 }
 
-export function clampRange(range: LogicalRange, total: number): LogicalRange {
+/**
+ * Keeps a logical range inside the data. `rightOffset` lets it run that many empty slots past the
+ * last bar (a gap between the latest bar and the price scale); a missing, negative or non-finite
+ * offset is none.
+ */
+export function clampRange(range: LogicalRange, total: number, rightOffset = 0): LogicalRange {
   if (!Number.isInteger(total) || total < 0) {
     throw new ChartError('INVALID_RANGE', 'Total must be a nonnegative integer');
   }
@@ -155,7 +160,8 @@ export function clampRange(range: LogicalRange, total: number): LogicalRange {
   }
   if (total <= 1) return { from: 0, to: 1 };
 
-  const extent = total - 1;
+  const offset = Number.isFinite(rightOffset) && rightOffset > 0 ? rightOffset : 0;
+  const extent = total - 1 + offset;
   const originalWidth = range.to - range.from;
   const width = Math.min(extent, Math.max(1, originalWidth));
   if (width === extent) return { from: 0, to: extent };

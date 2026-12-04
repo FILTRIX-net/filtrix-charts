@@ -540,10 +540,18 @@ export function createChart(container: HTMLElement, initial: ChartOptions = {}):
     crosshairMeta = nextMeta(cause, controlled?.origin);
     crosshairDirty = true;
   }
+  // Empty slots after the last bar (options.rightOffset); the logical index of the right edge of
+  // a view that follows the latest bar is timeline.length - 1 + gap().
+  function gap() {
+    return options.rightOffset ?? 0;
+  }
+  function followsLatest(length: number, offset = gap()) {
+    return length > 0 && scene.range.to >= length - 1 + offset - 0.01;
+  }
   function changeRange(range: LogicalRange, cause: ChartChangeMeta['cause'] = 'api', origin?: object) {
     if (!range || !Number.isFinite(range.from) || !Number.isFinite(range.to) || range.to < range.from)
       failure('INVALID_RANGE', 'Range must be finite and ordered');
-    const next = clampRange(range, scene.timeline.length);
+    const next = clampRange(range, scene.timeline.length, gap());
     if (next.from === scene.range.from && next.to === scene.range.to) return;
     scene.range = next;
     rangeMeta = nextMeta(cause, origin);
@@ -635,7 +643,10 @@ export function createChart(container: HTMLElement, initial: ChartOptions = {}):
     const previousBounds = visibleKeys();
     const old = scene.timeline;
     const span = scene.range.to - scene.range.from;
-    const pinned = old.length > 0 && scene.range.to >= old.length - 1 - 0.01;
+    // Self-contained (timeline.test.ts runs this function's source on its own): the gap is read
+    // from options here rather than through gap()/followsLatest().
+    const offset = options.rightOffset ?? 0;
+    const pinned = old.length > 0 && scene.range.to >= old.length - 1 + offset - 0.01;
     const anchorIndex = Math.floor(scene.range.from);
     const anchor = old[anchorIndex];
     scene.timeline = next;
@@ -644,18 +655,18 @@ export function createChart(container: HTMLElement, initial: ChartOptions = {}):
         if (series.type === 'line' || series.type === 'area' || series.type === 'band')
           series.runs = buildRuns(series.store, next);
       }
+    const latestEdge = next.length - 1 + offset;
+    // The first data set shows (up to) the latest 100 slots, ending rightOffset slots past the last bar.
+    const firstWidth = Math.min(100, Math.max(1, latestEdge));
     let from = scene.range.from;
     if (!old.length) {
-      from = Math.max(0, next.length - 101);
+      from = Math.max(0, latestEdge - firstWidth);
     } else if (options.followLatest && pinned) {
-      from = Math.max(0, next.length - 1 - span);
+      from = Math.max(0, latestEdge - span);
     } else if (anchor !== undefined) {
       from = nearestTimelineIndex(next, anchor, options.timeDomain!) + (scene.range.from - anchorIndex);
     }
-    const nextRange = clampRange(
-      { from, to: from + (old.length ? span : Math.min(100, Math.max(1, next.length - 1))) },
-      next.length,
-    );
+    const nextRange = clampRange({ from, to: from + (old.length ? span : firstWidth) }, next.length, offset);
     const nextBounds = visibleKeys(next, nextRange);
     if (
       nextRange.from !== scene.range.from ||
@@ -828,11 +839,12 @@ export function createChart(container: HTMLElement, initial: ChartOptions = {}):
           else series.runs.push({ from: index, to: index });
         }
         if (lastKey === undefined || key > lastKey) {
-          const pinned = scene.timeline.length > 0 && scene.range.to >= scene.timeline.length - 1 - 0.01;
+          const pinned = followsLatest(scene.timeline.length);
           scene.timeline.push(key);
           if (options.followLatest && pinned) {
             const span = scene.range.to - scene.range.from;
-            changeRange({ from: scene.timeline.length - 1 - span, to: scene.timeline.length - 1 }, 'data');
+            const edge = scene.timeline.length - 1 + gap();
+            changeRange({ from: edge - span, to: edge }, 'data');
           } else if (scene.timeline.length === 1) scene.range = { from: 0, to: 1 };
         }
         const nextBounds = visibleKeys();
@@ -1064,7 +1076,15 @@ export function createChart(container: HTMLElement, initial: ChartOptions = {}):
       if (next.timeDomain !== options.timeDomain)
         failure('IMMUTABLE_TIME_DOMAIN', 'Time domain is immutable');
       paneControls?.cancel();
+      const oldGap = gap();
+      const followed = followsLatest(scene.timeline.length, oldGap);
       options = next;
+      // A new gap keeps a view that followed the latest bar on it, and re-clamps any other view.
+      if (gap() !== oldGap && scene.timeline.length > 1) {
+        const span = scene.range.to - scene.range.from;
+        const edge = scene.timeline.length - 1 + gap();
+        changeRange(followed ? { from: edge - span, to: edge } : { ...scene.range });
+      }
       if (!options.diagnostics) {
         diagnostics.lastRenderMs = 0;
         diagnostics.lastIngestMs = 0;
@@ -1082,7 +1102,7 @@ export function createChart(container: HTMLElement, initial: ChartOptions = {}):
     },
     fitContent() {
       assert();
-      changeRange({ from: 0, to: Math.max(1, scene.timeline.length - 1) });
+      changeRange({ from: 0, to: Math.max(1, scene.timeline.length - 1 + gap()) });
     },
     getVisibleRange() {
       assert();
@@ -1095,9 +1115,10 @@ export function createChart(container: HTMLElement, initial: ChartOptions = {}):
     scrollToLatest() {
       assert();
       const span = scene.range.to - scene.range.from;
+      const edge = scene.timeline.length - 1 + gap();
       changeRange({
-        from: Math.max(0, scene.timeline.length - 1 - span),
-        to: Math.max(1, scene.timeline.length - 1),
+        from: Math.max(0, edge - span),
+        to: Math.max(1, edge),
       });
     },
     timeToCoordinate(time: ChartTime) {

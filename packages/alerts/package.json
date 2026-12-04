@@ -1,6 +1,6 @@
 {
   "name": "@filtrix.net/alerts",
-  "version": "0.12.0-beta.2",
+  "version": "0.12.0-beta.3",
   "private": false,
   "type": "module",
   "sideEffects": false,
@@ -23,7 +23,7 @@
     "LICENSE"
   ],
   "peerDependencies": {
-    "@filtrix.net/datafeed": "0.12.0-beta.2"
+    "@filtrix.net/datafeed": "0.12.0-beta.3"
   },
   "description": "Price alert state and monitoring for FILTRIX Charts.",
   "homepage": "https://filtrix.net",
