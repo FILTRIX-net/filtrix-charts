@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add `DrawingLayer.drawingAt({ clientX, clientY })`: the id of the drawing a primary click at that viewport point would select (locked drawings included, hidden ones never), or `null`. It changes nothing, so an application can open its own context menu over a drawing and keep the browser's menu elsewhere. `select(id)` cancels an edit in progress without a history entry; this is now documented and tested.
+
 ## 0.12.0-beta.3 — 2026-12-01
 
 - Add `ChartOptions.rightOffset`: empty bar slots kept between the latest bar and the price scale. `fitContent`, `scrollToLatest`, the first data set and a followed live view end that many slots after the last bar, and scrolling stops there. `clampRange` takes the same optional offset. Defaults to 0, so existing charts are unchanged.
