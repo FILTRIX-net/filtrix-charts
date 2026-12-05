@@ -34,7 +34,7 @@ The store owns copied, validated drawings. A patch merges only specified style f
 
 Use one click for a price level or text note; two clicks for a trend, rectangle, measurement or Fibonacci retracement; three clicks for a parallel channel. Select a drawing to move its body or endpoints. Escape, blur and cancelled pointers discard an active edit. Delete removes a selected object; Ctrl/Cmd+Z and Ctrl/Cmd+Y or Shift+Z operate history. Empty space remains available for chart navigation. During an owned edit, its captured projection determines the geometry.
 
-`layer.drawingAt({ clientX, clientY })` returns the id of the drawing a primary click at that viewport point would select, or `null`. Handles of unlocked drawings win over bodies, and the topmost body wins; locked drawings are found, hidden ones never are. It answers `null` over the axes, on a pane divider and after `destroy()`, throws `INVALID_POINT` for a non-object or non-finite coordinates, and changes nothing (no selection, tool, history or notification). A mouse or pointer event can be passed as is, so an application can open its own context menu over a drawing and keep the browser's menu elsewhere:
+`layer.drawingAt({ clientX, clientY })` returns the id of the drawing the select tool would pick at that viewport point, or `null`: handles of unlocked drawings first, then bodies, topmost first; locked drawings are found, hidden ones never are. It answers from committed geometry whatever tool is armed or gesture is in progress. It answers `null` over the axes, on a pane divider and after `destroy()`, throws `INVALID_POINT` for a non-object or non-finite coordinates, and changes nothing (no selection, tool, history or notification). A mouse or pointer event can be passed as is, so an application can open its own context menu over a drawing and keep the browser's menu elsewhere:
 
 ```ts
 container.addEventListener('contextmenu', (event) => {
@@ -46,7 +46,7 @@ container.addEventListener('contextmenu', (event) => {
 });
 ```
 
-Locked drawings cannot be moved or reshaped, while Delete, `store.remove` and `store.update` (style, `locked`) still apply.
+Locked drawings cannot be moved or reshaped with the pointer, while Delete, `store.remove` and `store.update` (style, `locked`) still apply.
 
 Times belong to the chart's domain. When no store is supplied, the layer inherits that domain. A supplied mismatching store is rejected before attachment. All non-horizontal tools use exact loaded timestamps for every stored anchor; an unloaded anchor or absent pane hides the drawing until it can be projected again. Price levels retain a validated provenance timestamp but remain visible when that timestamp leaves loaded history. Annotations do not affect autoscaling. Log-scale dragging preserves the common displacement in logarithmic coordinates.
 

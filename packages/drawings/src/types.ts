@@ -152,7 +152,7 @@ export interface DrawingLayer {
   readonly store: DrawingStore;
   setTool(tool: DrawingTool): void;
   select(id: string | null): void;
-  /** The id a primary press at this viewport point would select, or null; changes nothing. */
+  /** The id the select tool would pick at this viewport point (whatever tool is armed), or null; changes nothing. */
   drawingAt(point: DrawingClientPoint): string | null;
   setStyle(style: Partial<DrawingStyle>): void;
   setMagnet(enabled: boolean): void;

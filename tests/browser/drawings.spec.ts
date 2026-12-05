@@ -607,6 +607,36 @@ test('drawingAt names the drawing a click would select, by viewport point, and c
   });
   expect(await at(300, 260)).toBe(ids.line); // the same line, 40 px lower on the page
   expect(await at(300, 220)).toBeNull();
+  await page.evaluate(() => {
+    document.getElementById('host')!.style.marginTop = '0px';
+    window.drawingApi.layer.setTool('trend-line');
+  });
+  await page.evaluate(() => window.drawingApi.chart.whenIdle());
+  expect(await at(300, 220)).toBe(ids.line); // whatever tool is armed
+  expect(await page.evaluate(() => window.drawingApi.layer.getState().tool)).toBe('trend-line');
+});
+
+test('drawingAt answers null on a pane divider and on the time axis', async ({ page }) => {
+  const info = await page.evaluate(async () => {
+    const { chart, data, layer } = window.drawingApi;
+    chart.addPane({ id: 'secondary' });
+    chart
+      .addSeries('line', { paneId: 'secondary' })
+      .setData(data.map((p) => ({ time: p.time, value: p.close })));
+    await chart.whenIdle();
+    const p = window.drawingApi.projection(),
+      bottom = p.panes[0]!.bottom;
+    layer.store.add({
+      type: 'horizontal-line',
+      points: [{ time: data[20]!.time, price: p.yToPrice(bottom - 3)! }],
+    });
+    return { bottom, plotHeight: p.plotHeight };
+  });
+  const at = (clientX: number, clientY: number) =>
+    page.evaluate((point) => window.drawingApi.layer.drawingAt(point), { clientX, clientY });
+  expect(await at(300, info.bottom - 3)).not.toBeNull(); // the line, just above the divider
+  expect(await at(300, info.bottom + 1)).toBeNull();
+  expect(await at(300, info.plotHeight + 5)).toBeNull(); // time axis
 });
 
 test('a locked drawing is found and selected, never moved, and still deleted with Delete', async ({
