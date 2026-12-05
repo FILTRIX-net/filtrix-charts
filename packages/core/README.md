@@ -4,19 +4,19 @@ Timestamp, series storage and scale primitives. Part of the FILTRIX Charts by FI
 
 ## Install
 
-Use the `0.12.0-beta.3` cohort consistently across FILTRIX packages:
+Use the `0.12.0-beta.4` cohort consistently across FILTRIX packages:
 
 ```sh
-npm install @filtrix.net/core@0.12.0-beta.3
+npm install @filtrix.net/core@0.12.0-beta.4
 ```
 
-To test a local candidate, build and pack the repository, then install the resulting `dist/packages/filtrix.net-core-0.12.0-beta.3.tgz` archive from your consumer project. Install the exact 0.12.0-beta.3 FILTRIX peer packages listed below from the same cohort.
+To test a local candidate, build and pack the repository, then install the resulting `dist/packages/filtrix.net-core-0.12.0-beta.4.tgz` archive from your consumer project. Install the exact 0.12.0-beta.4 FILTRIX peer packages listed below from the same cohort.
 
 ## Entry points
 
 The public ESM and TypeScript entry is `@filtrix.net/core`. Example exports: `utcMillis, SeriesStore`. See the exported declarations for full option and return types.
 
-Required peers: none. Internal FILTRIX peers are pinned to `0.12.0-beta.3` for this beta.
+Required peers: none. Internal FILTRIX peers are pinned to `0.12.0-beta.4` for this beta.
 
 ## License
 

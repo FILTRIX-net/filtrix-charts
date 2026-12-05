@@ -12,6 +12,8 @@ Charts include an optional `FILTRIX.NET` link and PNG watermark. See [attributio
 
 Charts can keep empty bar slots between the latest bar and the price scale with `ChartOptions.rightOffset`; see [chart options](docs/API.md).
 
+This checkout prepares `0.12.0-beta.4`, adding `DrawingLayer.drawingAt` (the drawing under a pointer, for context menus). The npm version above remains the published beta until the next release is verified. See [drawings](docs/DRAWINGS.md) for details.
+
 ![FILTRIX Charts by FILTRIX.NET — studio](docs/assets/filtrix-charts-studio.png)
 
 ## Install
