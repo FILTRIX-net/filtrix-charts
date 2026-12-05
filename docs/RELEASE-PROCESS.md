@@ -82,6 +82,10 @@ All nine packages at `0.12.0-beta.2` were published from qualified public commit
 
 All nine packages at `0.12.0-beta.3` were published from qualified public commit [46af630](https://github.com/FILTRIX-net/filtrix-charts/commit/46af630831d6043307466751a6e3f9a9c960c9a7) after [source CI](https://github.com/FILTRIX-net/filtrix-charts/actions/runs/46669893395) passed. Registry integrity and shasum values matched the qualified candidate record for every package. A fresh consumer with an empty package cache installed all nine exact versions, imported all package ESM entries and rendered the React adapter with SSR. Its runtime dependency audit reported zero findings. The `beta` tags point to beta.3; the existing `latest` tags remain on beta.1. Published beta.1 and beta.2 archives remain unchanged.
 
+## Published beta.4: 2026-12-05
+
+All nine packages at `0.12.0-beta.4` were published from qualified public commit [1b377a7](https://github.com/FILTRIX-net/filtrix-charts/commit/1b377a761f20dec59b1518c1baa214360bd22734) after [source CI](https://github.com/FILTRIX-net/filtrix-charts/actions/runs/47519576497) passed. Registry integrity and shasum values matched the qualified candidate record for every package. A fresh consumer with an empty package cache installed all nine exact versions, imported all package ESM entries and rendered the React adapter with SSR. Its runtime dependency audit reported zero findings. The `beta` tags point to beta.4; the existing `latest` tags remain on beta.1. Published beta.1, beta.2 and beta.3 archives remain unchanged.
+
 ## Demo and announcement
 
 Deploy only the intended public demo output to the selected hosting destination; development test and benchmark pages are not a required public site. Verify all demo routes, mobile layout, asset paths, source labels, external links and provider behavior at the actual deployed base path.

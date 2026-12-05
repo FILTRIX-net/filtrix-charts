@@ -4,7 +4,7 @@
 
 An original, embeddable financial charting library for web applications. TypeScript, Canvas 2D, explicit data ownership, and no external runtime dependencies in the chart engine. Use it independently of the FILTRIX product: no account or telemetry service is required.
 
-**Open-source beta `0.12.0-beta.3`, under [Apache-2.0](LICENSE), is available on npm.** Source repository: [FILTRIX-net/filtrix-charts](https://github.com/FILTRIX-net/filtrix-charts), maintained by `x777`. The SDK uses the `@filtrix.net` npm scope. All nine packages are published with the `beta` tag; the [public demo](https://charts.filtrix.net/) is live. See the [beta guide](docs/OPEN-SOURCE-BETA.md), [release process](docs/RELEASE-PROCESS.md) and [contribution guide](CONTRIBUTING.md).
+**Open-source beta `0.12.0-beta.4`, under [Apache-2.0](LICENSE), is available on npm.** Source repository: [FILTRIX-net/filtrix-charts](https://github.com/FILTRIX-net/filtrix-charts), maintained by `x777`. The SDK uses the `@filtrix.net` npm scope. All nine packages are published with the `beta` tag; the [public demo](https://charts.filtrix.net/) is live. See the [beta guide](docs/OPEN-SOURCE-BETA.md), [release process](docs/RELEASE-PROCESS.md) and [contribution guide](CONTRIBUTING.md).
 
 Four persistent terminal slots support 1/2/4 visible charts and optional synchronization. Saved price alerts monitor their markets independently of the displayed chart through a native editor and workspace v5. Start with the [grid integration guide](docs/TERMINAL-CONTRACT.md#saved-terminal-grids), [alert integration](docs/ALERTS.md) or [drawing tools](docs/DRAWING-TOOLS.md). Comparisons with TradingView require separate equivalent benchmarks.
 
@@ -12,14 +12,14 @@ Charts include an optional `FILTRIX.NET` link and PNG watermark. See [attributio
 
 Charts can keep empty bar slots between the latest bar and the price scale with `ChartOptions.rightOffset`; see [chart options](docs/API.md).
 
-This checkout prepares `0.12.0-beta.4`, adding `DrawingLayer.drawingAt` (the drawing under a pointer, for context menus). The npm version above remains the published beta until the next release is verified. See [drawings](docs/DRAWINGS.md) for details.
+Drawing layers find the drawing under a pointer with `DrawingLayer.drawingAt`, for context menus; see [drawings](docs/DRAWINGS.md).
 
 ![FILTRIX Charts by FILTRIX.NET — studio](docs/assets/filtrix-charts-studio.png)
 
 ## Install
 
 ```sh
-npm install @filtrix.net/charts@0.12.0-beta.3
+npm install @filtrix.net/charts@0.12.0-beta.4
 ```
 
 Pin the exact beta version and keep optional SDK peer packages in the same cohort. The `beta` tag points to this release; `latest` remains on `0.12.0-beta.1`, so use an explicit version to get this update. [View the chart package on npm](https://www.npmjs.com/package/@filtrix.net/charts).
