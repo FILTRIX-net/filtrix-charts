@@ -572,3 +572,174 @@ test('two-click preview blocks wheel until completion and keeps the second ancho
   });
   expect(after).not.toEqual(before.range);
 });
+
+test('drawingAt names the drawing a click would select, by viewport point, and changes nothing', async ({
+  page,
+}) => {
+  const ids = await page.evaluate(() => {
+    const api = window.drawingApi,
+      p = api.projection(),
+      time = api.data[20]!.time;
+    return {
+      line: api.layer.store.add({ type: 'horizontal-line', points: [{ time, price: p.yToPrice(220)! }] }),
+      hidden: api.layer.store.add({
+        type: 'horizontal-line',
+        visible: false,
+        points: [{ time, price: p.yToPrice(320)! }],
+      }),
+    };
+  });
+  const snapshot = () =>
+    page.evaluate(() => ({
+      state: window.drawingApi.layer.getState(),
+      notices: window.drawingApi.notices(),
+    }));
+  const at = (clientX: number, clientY: number) =>
+    page.evaluate((point) => window.drawingApi.layer.drawingAt(point), { clientX, clientY });
+  const before = await snapshot();
+  expect(await at(300, 220)).toBe(ids.line);
+  expect(await at(300, 270)).toBeNull();
+  expect(await at(300, 320)).toBeNull(); // hidden
+  expect(await snapshot()).toEqual(before);
+  await page.evaluate(async () => {
+    document.getElementById('host')!.style.marginTop = '40px';
+    await window.drawingApi.chart.whenIdle();
+  });
+  expect(await at(300, 260)).toBe(ids.line); // the same line, 40 px lower on the page
+  expect(await at(300, 220)).toBeNull();
+  await page.evaluate(() => {
+    document.getElementById('host')!.style.marginTop = '0px';
+    window.drawingApi.layer.setTool('trend-line');
+  });
+  await page.evaluate(() => window.drawingApi.chart.whenIdle());
+  expect(await at(300, 220)).toBe(ids.line); // whatever tool is armed
+  expect(await page.evaluate(() => window.drawingApi.layer.getState().tool)).toBe('trend-line');
+});
+
+test('drawingAt answers null on a pane divider and on the time axis', async ({ page }) => {
+  const info = await page.evaluate(async () => {
+    const { chart, data, layer } = window.drawingApi;
+    chart.addPane({ id: 'secondary' });
+    chart
+      .addSeries('line', { paneId: 'secondary' })
+      .setData(data.map((p) => ({ time: p.time, value: p.close })));
+    await chart.whenIdle();
+    const p = window.drawingApi.projection(),
+      bottom = p.panes[0]!.bottom;
+    layer.store.add({
+      type: 'horizontal-line',
+      points: [{ time: data[20]!.time, price: p.yToPrice(bottom - 3)! }],
+    });
+    return { bottom, plotHeight: p.plotHeight };
+  });
+  const at = (clientX: number, clientY: number) =>
+    page.evaluate((point) => window.drawingApi.layer.drawingAt(point), { clientX, clientY });
+  expect(await at(300, info.bottom - 3)).not.toBeNull(); // the line, just above the divider
+  expect(await at(300, info.bottom + 1)).toBeNull();
+  expect(await at(300, info.plotHeight + 5)).toBeNull(); // time axis
+});
+
+test('a locked drawing is found and selected, never moved, and still deleted with Delete', async ({
+  page,
+}) => {
+  const { id, original } = await page.evaluate(() => {
+    const api = window.drawingApi,
+      p = api.projection();
+    const id = api.layer.store.add({
+      type: 'horizontal-line',
+      locked: true,
+      points: [{ time: api.data[20]!.time, price: p.yToPrice(220)! }],
+    });
+    return { id, original: api.layer.store.get(id) };
+  });
+  expect(await page.evaluate(() => window.drawingApi.layer.drawingAt({ clientX: 300, clientY: 220 }))).toBe(
+    id,
+  );
+  await page.mouse.move(300, 220);
+  await page.mouse.down();
+  await page.mouse.move(300, 170, { steps: 8 });
+  await page.mouse.up();
+  expect(await page.evaluate((i) => window.drawingApi.layer.store.get(i), id)).toEqual(original);
+  expect(await page.evaluate(() => window.drawingApi.layer.getState().selectedId)).toBe(id);
+  await page.keyboard.press('Delete');
+  expect(await page.evaluate((i) => window.drawingApi.layer.store.get(i), id)).toBeNull();
+  await page.keyboard.press('Control+z');
+  expect(await page.evaluate((i) => window.drawingApi.layer.store.get(i), id)).toEqual(original);
+});
+
+test('select() during a drag drops it: nothing moves, no history entry, and the release commits nothing', async ({
+  page,
+}) => {
+  const { id, original, x } = await page.evaluate(() => {
+    const api = window.drawingApi,
+      p = api.projection();
+    const id = api.layer.store.add({
+      type: 'trend-line',
+      points: [
+        { time: api.data[20]!.time, price: p.yToPrice(200)! },
+        { time: api.data[40]!.time, price: p.yToPrice(200)! },
+      ],
+    });
+    return { id, original: api.layer.store.get(id)!, x: p.timeToX(api.data[30]!.time)! };
+  });
+  await page.mouse.move(x, 200);
+  await page.mouse.down();
+  await page.mouse.move(x, 240, { steps: 6 });
+  await page.evaluate((i) => window.drawingApi.layer.select(i), id);
+  await page.mouse.move(x, 280, { steps: 6 });
+  await page.mouse.up();
+  expect(await page.evaluate((i) => window.drawingApi.layer.store.get(i), id)).toEqual(original);
+  expect(await page.evaluate(() => window.drawingApi.layer.getState().selectedId)).toBe(id);
+  // The only history entry is the add: one undo empties the store.
+  await page.evaluate(() => window.drawingApi.layer.store.undo());
+  expect(await page.evaluate(() => window.drawingApi.layer.store.list())).toEqual([]);
+});
+
+test('a right press neither selects nor moves a drawing', async ({ page }) => {
+  const { id, original } = await page.evaluate(() => {
+    const api = window.drawingApi,
+      p = api.projection();
+    const id = api.layer.store.add({
+      type: 'horizontal-line',
+      points: [{ time: api.data[20]!.time, price: p.yToPrice(220)! }],
+    });
+    return { id, original: api.layer.store.get(id) };
+  });
+  await page.mouse.move(300, 220);
+  await page.mouse.down({ button: 'right' });
+  await page.mouse.move(300, 170, { steps: 8 });
+  await page.mouse.up({ button: 'right' });
+  expect(await page.evaluate(() => window.drawingApi.layer.getState().selectedId)).toBeNull();
+  expect(await page.evaluate((i) => window.drawingApi.layer.store.get(i), id)).toEqual(original);
+});
+
+test('drawingAt refuses a point without finite coordinates and answers null on the price axis and after destroy', async ({
+  page,
+}) => {
+  const result = await page.evaluate(() => {
+    const api = window.drawingApi,
+      p = api.projection(),
+      code = (point: unknown) => {
+        try {
+          api.layer.drawingAt(point as { clientX: number; clientY: number });
+        } catch (e) {
+          return (e as { code: string }).code;
+        }
+        return '';
+      };
+    api.layer.store.add({
+      type: 'horizontal-line',
+      points: [{ time: api.data[20]!.time, price: p.yToPrice(220)! }],
+    });
+    const out = {
+      nan: code({ clientX: Number.NaN, clientY: 1 }),
+      nul: code(null),
+      axis: api.layer.drawingAt({ clientX: p.plotWidth + 5, clientY: 220 }),
+      after: '' as string | null,
+    };
+    api.layer.destroy();
+    out.after = api.layer.drawingAt({ clientX: 300, clientY: 220 });
+    return out;
+  });
+  expect(result).toEqual({ nan: 'INVALID_POINT', nul: 'INVALID_POINT', axis: null, after: null });
+});

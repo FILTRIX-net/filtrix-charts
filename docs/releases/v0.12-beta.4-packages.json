@@ -1,0 +1,443 @@
+[
+  {
+    "id": "@filtrix.net/alerts@0.12.0-beta.4",
+    "name": "@filtrix.net/alerts",
+    "version": "0.12.0-beta.4",
+    "size": 33295,
+    "unpackedSize": 120030,
+    "shasum": "d96a8091fcb36c86a6be53d7b42e0f610fad1425",
+    "integrity": "sha512-pdIHaVVnYHZarn+zL4a0mBE7y0CDuLRqQIpodHcQ201WbeyfXWkNGA37oaPwqtPsYt9ZBrY6B7aqzvi1IV6zBg==",
+    "filename": "filtrix.net-alerts-0.12.0-beta.4.tgz",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 11386,
+        "mode": 493
+      },
+      {
+        "path": "README.md",
+        "size": 1002,
+        "mode": 493
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 5507,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 18651,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js.map",
+        "size": 81635,
+        "mode": 420
+      },
+      {
+        "path": "dist/internal.d.ts",
+        "size": 328,
+        "mode": 420
+      },
+      {
+        "path": "dist/internal.js",
+        "size": 206,
+        "mode": 420
+      },
+      {
+        "path": "dist/internal.js.map",
+        "size": 288,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 1027,
+        "mode": 493
+      }
+    ],
+    "entryCount": 9,
+    "bundled": []
+  },
+  {
+    "id": "@filtrix.net/analysis@0.12.0-beta.4",
+    "name": "@filtrix.net/analysis",
+    "version": "0.12.0-beta.4",
+    "size": 43683,
+    "unpackedSize": 160246,
+    "shasum": "21384f64e027f0bf867d7ccfd7959663d64a0872",
+    "integrity": "sha512-mh2a4FWSkLLY+w8Tz0xmFVF3jMJ8n13KfYA6DIEQSBVhxXM4xUxPqbhEv08EbcOzh4zi6yaSNdJedvbGhuoJWw==",
+    "filename": "filtrix.net-analysis-0.12.0-beta.4.tgz",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 11386,
+        "mode": 493
+      },
+      {
+        "path": "README.md",
+        "size": 925,
+        "mode": 493
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 2175,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 27700,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js.map",
+        "size": 117114,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 946,
+        "mode": 493
+      }
+    ],
+    "entryCount": 6,
+    "bundled": []
+  },
+  {
+    "id": "@filtrix.net/charts@0.12.0-beta.4",
+    "name": "@filtrix.net/charts",
+    "version": "0.12.0-beta.4",
+    "size": 111335,
+    "unpackedSize": 411912,
+    "shasum": "9912117b9dfd5f8b92f6ca32939b7d374b097d67",
+    "integrity": "sha512-jsZXi0Q0PllsHeqscaw3VtBp7K/qnChztwgtfcSnXznMeofuExunT5U6nbQRMK1BAFug1Riq35yTAs5S6Kf96w==",
+    "filename": "filtrix.net-charts-0.12.0-beta.4.tgz",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 11386,
+        "mode": 493
+      },
+      {
+        "path": "README.md",
+        "size": 1848,
+        "mode": 493
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 12489,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 77993,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js.map",
+        "size": 306760,
+        "mode": 420
+      },
+      {
+        "path": "dist/internal.d.ts",
+        "size": 107,
+        "mode": 420
+      },
+      {
+        "path": "dist/internal.js",
+        "size": 144,
+        "mode": 420
+      },
+      {
+        "path": "dist/internal.js.map",
+        "size": 226,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 959,
+        "mode": 493
+      }
+    ],
+    "entryCount": 9,
+    "bundled": []
+  },
+  {
+    "id": "@filtrix.net/core@0.12.0-beta.4",
+    "name": "@filtrix.net/core",
+    "version": "0.12.0-beta.4",
+    "size": 37361,
+    "unpackedSize": 138923,
+    "shasum": "169e7a3d8eac7140456e639d63b91b419d9ced43",
+    "integrity": "sha512-Fw2m3yvvRzInULVmGAMECP9UEgRkPDyygjlAeSefsK7sVnu00geTm1Zf6uEaXWxE930nBVgRcDti6yqYVnlhGA==",
+    "filename": "filtrix.net-core-0.12.0-beta.4.tgz",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 11386,
+        "mode": 493
+      },
+      {
+        "path": "README.md",
+        "size": 842,
+        "mode": 493
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 5091,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 23547,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js.map",
+        "size": 97202,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 855,
+        "mode": 493
+      }
+    ],
+    "entryCount": 6,
+    "bundled": []
+  },
+  {
+    "id": "@filtrix.net/datafeed@0.12.0-beta.4",
+    "name": "@filtrix.net/datafeed",
+    "version": "0.12.0-beta.4",
+    "size": 38096,
+    "unpackedSize": 136226,
+    "shasum": "57ba944d494ced57249c9444367dfeeb5a63fe84",
+    "integrity": "sha512-HsVKg9rzVA5lXdFEcEt2i5SVV+UI/3O4EmiiI1KqpVQy5HuzI7fJSHpJTfA0DezC5ia5IJq9xoHPE3+lkkqiFQ==",
+    "filename": "filtrix.net-datafeed-0.12.0-beta.4.tgz",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 11386,
+        "mode": 493
+      },
+      {
+        "path": "README.md",
+        "size": 887,
+        "mode": 493
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 4198,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 24201,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js.map",
+        "size": 94674,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 880,
+        "mode": 493
+      }
+    ],
+    "entryCount": 6,
+    "bundled": []
+  },
+  {
+    "id": "@filtrix.net/drawings@0.12.0-beta.4",
+    "name": "@filtrix.net/drawings",
+    "version": "0.12.0-beta.4",
+    "size": 44876,
+    "unpackedSize": 151628,
+    "shasum": "f8c81408991ce573fb9e57236d1cc6b1117a7508",
+    "integrity": "sha512-i1EsHBvUWxYAWlicjS6C4Z1d5WGTY4+/vWzMuilLpM4NEs8V41aAfSE5inBWSQrliaR4QhERIjlA4gsClyi4Rw==",
+    "filename": "filtrix.net-drawings-0.12.0-beta.4.tgz",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 11386,
+        "mode": 493
+      },
+      {
+        "path": "README.md",
+        "size": 907,
+        "mode": 493
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 5803,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 27112,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js.map",
+        "size": 105489,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 931,
+        "mode": 493
+      }
+    ],
+    "entryCount": 6,
+    "bundled": []
+  },
+  {
+    "id": "@filtrix.net/indicators@0.12.0-beta.4",
+    "name": "@filtrix.net/indicators",
+    "version": "0.12.0-beta.4",
+    "size": 49419,
+    "unpackedSize": 226717,
+    "shasum": "864515817ede9fee63774944fc2f74c54ab53184",
+    "integrity": "sha512-EHH4vXNO4sh8NnESMhh4NW+neOBDe/ATJrGqYGdAwWYXbbDVNT4HWD4dmyg/iIyCZEa91NnxedZ4ACCIGEKe3w==",
+    "filename": "filtrix.net-indicators-0.12.0-beta.4.tgz",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 11386,
+        "mode": 493
+      },
+      {
+        "path": "README.md",
+        "size": 1014,
+        "mode": 493
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 2414,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 18801,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js.map",
+        "size": 77210,
+        "mode": 420
+      },
+      {
+        "path": "dist/internal.d.ts",
+        "size": 3492,
+        "mode": 420
+      },
+      {
+        "path": "dist/internal.js",
+        "size": 19854,
+        "mode": 420
+      },
+      {
+        "path": "dist/internal.js.map",
+        "size": 91585,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 961,
+        "mode": 493
+      }
+    ],
+    "entryCount": 9,
+    "bundled": []
+  },
+  {
+    "id": "@filtrix.net/react@0.12.0-beta.4",
+    "name": "@filtrix.net/react",
+    "version": "0.12.0-beta.4",
+    "size": 6850,
+    "unpackedSize": 18753,
+    "shasum": "f243248a8162a5fead7dc372bb16f53da5a0397d",
+    "integrity": "sha512-xorB3nG+3JgX3OQkxqb5z6GqaAk/FRMbfE+l6v0D4Ecp38zX8Ifj6AVu3ORIJA2sQCA7e4zdYl7UlojEvCef3g==",
+    "filename": "filtrix.net-react-0.12.0-beta.4.tgz",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 11386,
+        "mode": 493
+      },
+      {
+        "path": "README.md",
+        "size": 1013,
+        "mode": 493
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 983,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 843,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js.map",
+        "size": 3602,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 926,
+        "mode": 493
+      }
+    ],
+    "entryCount": 6,
+    "bundled": []
+  },
+  {
+    "id": "@filtrix.net/terminal@0.12.0-beta.4",
+    "name": "@filtrix.net/terminal",
+    "version": "0.12.0-beta.4",
+    "size": 142333,
+    "unpackedSize": 554875,
+    "shasum": "eb1b7e17e6d1ceccc0316b610588b4ef7d65e862",
+    "integrity": "sha512-QjVtBdOwiWihHPH09IZKnh8C4jU76XSM9cTjnEt8rNo5fGnE3vtwUeraMvF/BAdyW5rEEE3PxgFjkwobeLx+mA==",
+    "filename": "filtrix.net-terminal-0.12.0-beta.4.tgz",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 11386,
+        "mode": 493
+      },
+      {
+        "path": "README.md",
+        "size": 995,
+        "mode": 493
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 9851,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 118904,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js.map",
+        "size": 412583,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 1156,
+        "mode": 493
+      }
+    ],
+    "entryCount": 6,
+    "bundled": []
+  }
+]

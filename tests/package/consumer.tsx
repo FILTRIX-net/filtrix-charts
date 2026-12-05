@@ -131,6 +131,7 @@ import {
   requiredAnchorCount,
   DEFAULT_DRAWING_STYLE,
   DEFAULT_FIBONACCI_LEVELS,
+  type DrawingClientPoint,
   type DrawingDocument,
   type DrawingDocumentV1,
   type DrawingInput,
@@ -269,6 +270,8 @@ export function mountStudy(host: HTMLElement) {
   layer.setTool('fibonacci-retracement');
   layer.setTool('parallel-channel');
   layer.setTool('text-note');
+  const hit: string | null = layer.drawingAt({ clientX: 0, clientY: 0 } satisfies DrawingClientPoint);
+  void hit;
   void magnet;
   const detach = chart.attachPrimitive(primitive);
   return { chart, layer, detach, drawingDocument };

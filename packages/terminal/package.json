@@ -1,6 +1,6 @@
 {
   "name": "@filtrix.net/terminal",
-  "version": "0.12.0-beta.3",
+  "version": "0.12.0-beta.4",
   "private": false,
   "type": "module",
   "sideEffects": false,
@@ -19,12 +19,12 @@
     "LICENSE"
   ],
   "peerDependencies": {
-    "@filtrix.net/alerts": "0.12.0-beta.3",
-    "@filtrix.net/analysis": "0.12.0-beta.3",
-    "@filtrix.net/charts": "0.12.0-beta.3",
-    "@filtrix.net/datafeed": "0.12.0-beta.3",
-    "@filtrix.net/drawings": "0.12.0-beta.3",
-    "@filtrix.net/indicators": "0.12.0-beta.3"
+    "@filtrix.net/alerts": "0.12.0-beta.4",
+    "@filtrix.net/analysis": "0.12.0-beta.4",
+    "@filtrix.net/charts": "0.12.0-beta.4",
+    "@filtrix.net/datafeed": "0.12.0-beta.4",
+    "@filtrix.net/drawings": "0.12.0-beta.4",
+    "@filtrix.net/indicators": "0.12.0-beta.4"
   },
   "description": "Multi-chart terminal composition for FILTRIX Charts.",
   "homepage": "https://filtrix.net",

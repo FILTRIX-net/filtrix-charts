@@ -526,6 +526,23 @@ export function createDrawingLayer(chart: ChartApi, options: DrawingLayerOptions
       magnet = enabled;
       notify();
     },
+    drawingAt(point) {
+      if (
+        typeof point !== 'object' ||
+        point === null ||
+        !Number.isFinite(point.clientX) ||
+        !Number.isFinite(point.clientY)
+      )
+        throw new ChartError('INVALID_POINT', 'drawingAt needs finite clientX and clientY');
+      if (destroyed) return null;
+      const projection = host.getProjection(),
+        rect = host.root.getBoundingClientRect(),
+        x = point.clientX - rect.left,
+        y = point.clientY - rect.top;
+      if (x < 0 || x > projection.plotWidth || y < 0 || y > projection.plotHeight) return null;
+      if (divider(projection, { x, y })) return null;
+      return hitTest(drawings, projection, x, y, measureText())?.id ?? null;
+    },
     getState,
     destroy() {
       if (destroyed) return;
