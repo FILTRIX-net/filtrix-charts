@@ -1,6 +1,6 @@
 # FILTRIX Charts beta release process
 
-This runbook documents qualification and publication of `0.12.0-beta.3` on the public `beta` channel. Preparation commands do not publish packages or deploy a website. The root workspace and React example remain private.
+This runbook documents qualification and publication of `0.12.0-beta.4` on the public `beta` channel. Preparation commands do not publish packages or deploy a website. The root workspace and React example remain private.
 
 ## Repository and publishing access
 
@@ -34,7 +34,7 @@ Review changes and commit the source before the final pack/install capture. Repe
 npm run check:release
 ```
 
-The nine archives must agree with the committed source, exact package cohort, beta version, README/license inventory and clean installed consumer. Review the new `v0.12-beta.3` installation record. Keep old stage records intact. Do not run a historical benchmark script against a new package cohort and describe it as the old accepted release.
+The nine archives must agree with the committed source, exact package cohort, beta version, README/license inventory and clean installed consumer. Review the new `v0.12-beta.4` installation record. Keep old stage records intact. Do not run a historical benchmark script against a new package cohort and describe it as the old accepted release.
 
 The publication gate does not establish account ownership, credentials or remote availability. Check those explicitly using the owner's authenticated account. Credentials and one-time passwords must not be committed or included in build logs.
 
@@ -51,7 +51,7 @@ Verify the exported tree independently before creating its initial commit: clean
 After scope ownership, repository/legal metadata and the final preflight pass are confirmed, publish the exact verified `.tgz` files, not an unreviewed workspace rebuild. The required options are:
 
 ```sh
-npm publish dist/packages/filtrix.net-charts-0.12.0-beta.3.tgz --access public --tag beta
+npm publish dist/packages/filtrix.net-charts-0.12.0-beta.4.tgz --access public --tag beta
 ```
 
 This is an example for one archive, not the entire release. Publish the cohort in dependency order: core, charts, indicators, datafeed, analysis, drawings, alerts, react, terminal. Inspect each result before continuing. Partial publication is possible; do not announce the whole cohort until all nine registry versions and integrity values match the candidate. Always request `--tag beta`; never explicitly promote a beta to `latest` or move a stable tag. Do not overwrite or move historical Git tags.
@@ -61,7 +61,7 @@ For scoped packages, public access must be explicit; see [npm's publication docu
 Only after successful publication, verify registry installation in a fresh consumer:
 
 ```sh
-npm install @filtrix.net/charts@0.12.0-beta.3
+npm install @filtrix.net/charts@0.12.0-beta.4
 ```
 
 Install optional peers from the same exact beta cohort. Do not present this command as currently available before registry verification succeeds.
@@ -81,6 +81,10 @@ All nine packages at `0.12.0-beta.2` were published from qualified public commit
 ## Published beta.3: 2026-12-02
 
 All nine packages at `0.12.0-beta.3` were published from qualified public commit [46af630](https://github.com/FILTRIX-net/filtrix-charts/commit/46af630831d6043307466751a6e3f9a9c960c9a7) after [source CI](https://github.com/FILTRIX-net/filtrix-charts/actions/runs/46669893395) passed. Registry integrity and shasum values matched the qualified candidate record for every package. A fresh consumer with an empty package cache installed all nine exact versions, imported all package ESM entries and rendered the React adapter with SSR. Its runtime dependency audit reported zero findings. The `beta` tags point to beta.3; the existing `latest` tags remain on beta.1. Published beta.1 and beta.2 archives remain unchanged.
+
+## Published beta.4: 2026-12-05
+
+All nine packages at `0.12.0-beta.4` were published from qualified public commit [1b377a7](https://github.com/FILTRIX-net/filtrix-charts/commit/1b377a761f20dec59b1518c1baa214360bd22734) after [source CI](https://github.com/FILTRIX-net/filtrix-charts/actions/runs/47519576497) passed. Registry integrity and shasum values matched the qualified candidate record for every package. A fresh consumer with an empty package cache installed all nine exact versions, imported all package ESM entries and rendered the React adapter with SSR. Its runtime dependency audit reported zero findings. The `beta` tags point to beta.4; the existing `latest` tags remain on beta.1. Published beta.1, beta.2 and beta.3 archives remain unchanged.
 
 ## Demo and announcement
 

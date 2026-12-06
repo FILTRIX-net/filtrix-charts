@@ -1,6 +1,6 @@
 {
   "name": "@filtrix.net/datafeed",
-  "version": "0.12.0-beta.3",
+  "version": "0.12.0-beta.4",
   "private": false,
   "type": "module",
   "sideEffects": false,

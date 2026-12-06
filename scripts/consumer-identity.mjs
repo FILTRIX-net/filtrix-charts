@@ -50,8 +50,10 @@ const stageVersions = new Map([
   ['v0.12-beta.1', '0.12.0-beta.1'],
   ['v0.12-beta.2', '0.12.0-beta.2'],
   ['v0.12-beta.3', '0.12.0-beta.3'],
+  ['v0.12-beta.4', '0.12.0-beta.4'],
 ]);
-export const isPublicBetaStage = (stage) => ['v0.12-beta.1', 'v0.12-beta.2', 'v0.12-beta.3'].includes(stage);
+export const isPublicBetaStage = (stage) =>
+  ['v0.12-beta.1', 'v0.12-beta.2', 'v0.12-beta.3', 'v0.12-beta.4'].includes(stage);
 const packageNames = [
   'analysis',
   'charts',
@@ -111,6 +113,7 @@ export function releaseStage(version) {
   if (version === '0.12.0-beta.1') return 'v0.12-beta.1';
   if (version === '0.12.0-beta.2') return 'v0.12-beta.2';
   if (version === '0.12.0-beta.3') return 'v0.12-beta.3';
+  if (version === '0.12.0-beta.4') return 'v0.12-beta.4';
   assert.match(version, /^0\.\d+\.\d+$/, 'Invalid release version');
   const [major, minor, patch] = version.split('.');
   const stage = 'v' + major + '.' + minor + (patch === '0' ? '' : '.' + patch);

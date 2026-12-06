@@ -260,6 +260,16 @@ test('beta.3 public cohort accepts exact package and peer versions and rejects b
   assert.throws(() => guards.validatePublicCohort(workspace, manifests), /peer/i);
 });
 
+test('beta.4 public cohort accepts exact package and peer versions and rejects beta.3 members', () => {
+  const { workspace, manifests } = fixture('0.12.0-beta.4');
+  assert.equal(guards.validatePublicCohort(workspace, manifests), 'v0.12-beta.4');
+  manifests.charts.version = '0.12.0-beta.3';
+  assert.throws(() => guards.validatePublicCohort(workspace, manifests), /version/i);
+  manifests.charts.version = '0.12.0-beta.4';
+  manifests.drawings.peerDependencies['@filtrix.net/charts'] = '0.12.0-beta.3';
+  assert.throws(() => guards.validatePublicCohort(workspace, manifests), /peer/i);
+});
+
 test('beta.2 packed cohort accepts its exact members and rejects a beta.1 archive', () => {
   const { workspace, manifests } = fixture('0.12.0-beta.2');
   const packed = names.map((name) => {
@@ -273,6 +283,6 @@ test('beta.2 packed cohort accepts its exact members and rejects a beta.1 archiv
 });
 
 test('public cohort rejects unlisted prerelease versions', () => {
-  const { workspace, manifests } = fixture('0.12.0-beta.4');
+  const { workspace, manifests } = fixture('0.12.0-beta.5');
   assert.throws(() => guards.validatePublicCohort(workspace, manifests), /version|unsupported|invalid/i);
 });
